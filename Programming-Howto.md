@@ -33,3 +33,6 @@ Makes an object receive ticks from the main-game. So whenever the game updates i
     INPUT_DEBUG
     GFX_DEBUG
 Will add the flags for physics, input and graphics messages.
+
+## Building Menues
+Screens, that consist solely of a GUI (e.g. the settings-menu, the start-menu, that is: no ingame-screens with one or two buttons on the side but whole forms) are built using the Nifty-GUI-framework. They can be built using the [Nifty-GUI-editor](http://hub.jmonkeyengine.org/forum/topic/nifty-gui-editor/).
