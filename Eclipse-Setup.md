@@ -1,5 +1,5 @@
 ## Java-Version
-As of the latest version of the repository, JDK1.8 is mandatory to setup the project properly.
+As of the current version of the repository, JDK1.8 is mandatory to setup the project properly.
 
 ## Setup
 1. Pull the code
