@@ -4,25 +4,26 @@ How to approach the different topics in the source:
 Controller != MVC-Controller (Controller represents the interface of the game
 to interpret various input methods and how they affect the game.)
 
-## Mech
-* Mechs are triples, consisting of the logical object (Mech) the controller and a representation (renderer). This triple has to be instantiated and the logical object has to register itself as listener for the game, in order to work properly.
+## Actor
+If you are trying to implement a new mech, pilot, automatic machinegun, chances are that you are looking for this class. They consist of the logical unit, containing all the data for that specific Actor, a controller, which can be any means by which the Actorcan be controlled, a renderer, which paints the Actor on the screen, and an audiomanager, which plays specific sounds on specific occasions.
 
-## Input (Controller)
-* Look up update(..) in MechWarrior (Main Class)
-* There GameContainer passes all inputs from any input device on to a Controller.
+### Controller
+Those provide input for an Actor. This could be mouse and keyboard, a joystick, an AI, a network-connection, voice-interface; you call it!
+
+### Renderer
+Each entity on the screen has it's own renderer, which draws itself on the map. For that purpose, renderers register themselves as listeners for the entity and receive state-updates for the oberserved object (see IBitmask of states a rederer gets passed from the observed object). It can then adjust the current image (which should be preloaded) to the current state and display it when called.
+
+### Audiomanager
+When an entity performs an action, we probably want to hear a sound for that (lasersounds, explosions, whatnot). Each entity has it's own Audiomanager, which registers ActionSounds to actions of the character, which plays the sound whenever said action is being executed. So an Audiomanager might register a sound "pew.wav" to the primary attack of a mech to connect those two.
+
+## Movable
+Movables are much like Actors, but are not to be controlled by players (although technically they could be). Typical instances would be moving plattforms or falling rocks.
 
 ## Physics
 * move(..) called in Movable objects will be called in the Controller depending on the input. (Ex.: Mech derives from Entities derives from Movable, where Mech then holds it's own move(..).) => Apply physics depending on the changes in move(..).
 
-## Renderer
-* PositionableRenderer: Facing for the model (and animations like standing, walking, ...) are set by the Controller depending on the input given. (Move Left -> Face Left)
-* render(..) in MetalWarriors renders from objects in the background to the foreground. => render(..) called on objects in the render(..) method in MetalWarriors first, are further in the background. (Right now: 1. Map 2. Player)
-
 ## Network
 Not implemented yet.
-
-## IGameListener
-Makes an object receive ticks from the main-game. So whenever the game updates itself it calls all listeners to update themselves. You can register an object as gamelistener via the instance of MetalWarriors and getListeners.registerListener() 
 
 ## Printing debug-messages to the console
 * instead of using System.out, use logger.print(MESSAGE, TYPE) from the running instance of MetalWarriors (which is a singleton and can be accessed as such) 
